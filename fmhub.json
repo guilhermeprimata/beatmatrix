@@ -1,0 +1,12 @@
+{
+  "what": "BEATMATRIX (FM-1_753) \u2014 16-style hybrid drum machine & rhythm generator for M-VAVE FM-1: 6-voice analog/FM + procedural XIP transient wavelet drums, 16 global genres (Acid, Techno, House, DnB, Trap/Drill, Boom-Bap, Dub, Outrun, IDM, Chip, Dembow, Afrobeat, Garage, Breakbeat, EBM, Electro), microtiming & 1/32 rolls, 4+4 mutators, 27-key CHOP FX, and Boom-Bot UI.",
+  "kinds": [
+    "drums",
+    "groovebox",
+    "sequencer"
+  ],
+  "play": "https://audiotech.projetoprimata.com/beatmatrix/",
+  "image": "docs/card.png",
+  "color": "#00F0FF",
+  "verify": "hub-pending"
+}
