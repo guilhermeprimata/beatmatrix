@@ -15,6 +15,9 @@ typedef enum {
     BMX_CMD_GEN_FULL,
     BMX_CMD_GEN_RHYTHM,
     BMX_CMD_GEN_MELODY,
+    BMX_CMD_GEN_INSPIRE,
+    BMX_CMD_LIVE_KEY,
+    BMX_CMD_CLEAR_USER,
     BMX_CMD_ALTER_MELODY,
     BMX_CMD_ALTER_RHYTHM,
     BMX_CMD_UNDO,
@@ -31,6 +34,7 @@ typedef enum {
     BMX_OP_GEN_FULL_RAND,
     BMX_OP_GEN_RHYTHM,
     BMX_OP_GEN_MELODY,
+    BMX_OP_GEN_INSPIRE,
     BMX_OP_ALT_MELODY,
     BMX_OP_ALT_RHYTHM,
     BMX_OP_LOAD_SLOT
@@ -44,6 +48,18 @@ typedef struct {
     uint32_t     flash_saves;
 
     bmx_track_t  live;                  /* Active playing/editing track (double-buffered from UI ops) */
+    bmx_track_t  user_seed;
+    bool         has_user_seed;
+    uint8_t      kbd_mode;
+    uint8_t      play_mode;
+    uint8_t      arp_rate;
+    int8_t       rec_oct;
+    bool         rec_arm;
+    bool         rec_replace;
+    uint8_t      step_cursor;
+    uint32_t     arp_sample_acc;
+    uint8_t      arp_idx;
+    int8_t       arp_dir;
     bmx_save_t   bank;                  /* 32 savable slots + global device settings */
 
     /* 8-level Undo ring buffer */
@@ -98,6 +114,8 @@ void   bmx_engine_process(bmx_engine_t *eng, float *out_lr, uint32_t frames);
 bool   bmx_engine_post_play(bmx_engine_t *eng, bool start);
 bool   bmx_engine_post_gen(bmx_engine_t *eng, uint8_t cmd_type, uint8_t arg, uint32_t seed);
 bool   bmx_engine_post_undo(bmx_engine_t *eng);
+bool   bmx_engine_post_live_key(bmx_engine_t *eng, uint8_t key_id, bool pressed);
+bool   bmx_engine_post_clear_user(bmx_engine_t *eng);
 bool   bmx_engine_post_chop_keys(bmx_engine_t *eng, uint32_t key_mask, uint8_t white_idx, uint8_t black_idx);
 bool   bmx_engine_post_load_slot(bmx_engine_t *eng, uint8_t slot);
 bool   bmx_engine_post_midi_byte(bmx_engine_t *eng, uint8_t byte);

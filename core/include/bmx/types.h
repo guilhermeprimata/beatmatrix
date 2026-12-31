@@ -115,4 +115,23 @@ typedef struct {
 
 extern const bmx_param_info_t bmx_param_info[AP_COUNT];
 
+
+/* Track Origin & Safe Live/Step/Arp Keyboard Recording Modes (v2) */
+#define BMX_ORIGIN_GEN      0u
+#define BMX_ORIGIN_USER     1u
+#define BMX_ORIGIN_INSPIRED 2u
+#define BMX_KBD_CHOP        0u
+#define BMX_KBD_PLAY        1u
+#define BMX_MF_RAW_MIDI     0x80u
+
+typedef enum {
+    BMX_PMODE_LIVE = 0,
+    BMX_PMODE_STEP,
+    BMX_PMODE_ARP_UP,
+    BMX_PMODE_ARP_DN,
+    BMX_PMODE_ARP_UD,
+    BMX_PMODE_ARP_RND,
+    BMX_PMODE_COUNT
+} bmx_play_mode_t;
+
 #endif

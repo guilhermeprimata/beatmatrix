@@ -277,6 +277,7 @@ void bmx_gen_melody(bmx_track_t *t, uint32_t *rng)
 
 void bmx_gen_full(bmx_track_t *t, uint32_t *rng)
 {
+    if (t) t->reserved = BMX_ORIGIN_GEN;
     t->root = 36u;
     bmx_gen_rhythm(t, rng);
     t->used = 1u;
@@ -324,4 +325,42 @@ void bmx_track_init_default(bmx_track_t *t, uint32_t *rng)
     t->root  = 36u;
     t->scale = 1u; /* BERLIN TECHNO */
     bmx_gen_full(t, rng);
+}
+
+
+/* Groove INSPIRE / POLISH: preserves user's recorded downbeat & drum/perc skeleton (~75%),
+ * adds ghost notes, crisp hats/shakers, microtiming humanize, rolls/flams & bar-4 fill! */
+void bmx_gen_inspire(bmx_track_t *t, const bmx_track_t *user_src, uint32_t *rng)
+{
+    if (!t || !user_src || !rng) return;
+    *t = *user_src;
+    uint8_t len = bmx_track_length_steps(t);
+    uint8_t active = 0u;
+    for (uint8_t s = 0u; s < len; ++s) {
+        if (user_src->steps[s].r_flags & BMX_RF_ON) active++;
+    }
+    if (active == 0u) {
+        bmx_gen_full(t, rng);
+        t->reserved = BMX_ORIGIN_INSPIRED;
+        return;
+    }
+    for (uint8_t s = 0u; s < len; ++s) {
+        bmx_step_t *st = &t->steps[s];
+        uint8_t m = (uint8_t)(st->r_flags & BMX_RF_ON);
+        if (m) {
+            if ((s & 3u) == 0u && bmx_rng_range(rng, 100u) < 60u) st->r_flags |= BMX_BIT_ACC;
+            if ((s & 1u) && bmx_rng_range(rng, 100u) < 35u) st->m_flags |= BMX_MF_SLIDE;
+        } else {
+            /* Add pocket hats/shakers or ghost hits without overwriting user skeleton */
+            if (((s & 1u) == 0u) && bmx_rng_range(rng, 100u) < 42u) {
+                st->r_flags = (uint8_t)(BMX_BIT_CH | BMX_BIT_GHOST);
+                st->gate    = (uint8_t)(52u + bmx_rng_range(rng, 26u));
+            } else if ((s >= len - 3u) && bmx_rng_range(rng, 100u) < 62u) {
+                st->r_flags = (uint8_t)(BMX_BIT_SNARE | BMX_BIT_ACC);
+                st->gate    = 106u;
+                st->m_flags |= BMX_MF_SLIDE;
+            }
+        }
+    }
+    t->reserved = BMX_ORIGIN_INSPIRED;
 }

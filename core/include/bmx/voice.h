@@ -77,6 +77,7 @@ void        bmx_track_init_default(bmx_track_t *t, uint32_t *rng);
 void bmx_gen_randomize_params(bmx_track_t *t, uint32_t *rng);
 void bmx_gen_full(bmx_track_t *t, uint32_t *rng);
 void bmx_gen_rhythm(bmx_track_t *t, uint32_t *rng);
+void bmx_gen_inspire(bmx_track_t *t, const bmx_track_t *user_src, uint32_t *rng);
 void bmx_gen_melody(bmx_track_t *t, uint32_t *rng);
 void bmx_alter_melody(bmx_track_t *t, uint8_t level_1_4, uint32_t *rng);
 void bmx_alter_rhythm(bmx_track_t *t, uint8_t level_1_4, uint32_t *rng);
